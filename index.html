@@ -1,0 +1,120 @@
+## Ecommerce Portal #6 – Flipkart Clone
+
+### Single File (HTML + CSS + JavaScript)
+
+---
+
+## `index.html`
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Flipkart Clone</title>
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  min-height:100vh;
+  background: linear-gradient(120deg,#667eea,#764ba2,#f7971e,#ffd200);
+}
+header{
+  background:#2874f0;
+  color:white;
+  padding:15px;
+  text-align:center;
+}
+#search{
+  width:60%;
+  padding:10px;
+  margin:20px auto;
+  display:block;
+  border-radius:5px;
+  border:none;
+}
+.container{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.card{
+  background:white;
+  width:250px;
+  margin:15px;
+  padding:15px;
+  border-radius:12px;
+  box-shadow:0 4px 10px rgba(0,0,0,.2);
+}
+button{
+  background:#ff9f00;
+  border:none;
+  padding:8px;
+  color:white;
+  width:100%;
+  border-radius:5px;
+  cursor:pointer;
+}
+.review{font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <h2>Flipkart Clone</h2>
+  <p>Product Listing & Reviews</p>
+</header>
+
+<input id="search" placeholder="Search products" onkeyup="searchProduct()">
+
+<div class="container" id="products"></div>
+
+<script>
+const products=[
+ {id:1,name:'iPhone 14',rating:4.5},
+ {id:2,name:'Samsung Galaxy S23',rating:4.3},
+ {id:3,name:'Realme Narzo',rating:4.1}
+];
+
+function load(list){
+ const box=document.getElementById('products');
+ box.innerHTML='';
+ list.forEach(p=>{
+  box.innerHTML+=`
+   <div class="card">
+    <h3>${p.name}</h3>
+    <p>⭐ ${p.rating}</p>
+    <input id="r${p.id}" placeholder="Write review" style="width:100%">
+    <br><br>
+    <button onclick="addReview(${p.id})">Add Review</button>
+    <div class="review" id="rev${p.id}"></div>
+   </div>`;
+  show(p.id);
+ });
+}
+
+function searchProduct(){
+ const q=search.value.toLowerCase();
+ load(products.filter(p=>p.name.toLowerCase().includes(q)));
+}
+
+function addReview(id){
+ let txt=document.getElementById('r'+id).value;
+ let r=JSON.parse(localStorage.getItem(id))||[];
+ r.push(txt);
+ localStorage.setItem(id,JSON.stringify(r));
+ show(id);
+}
+
+function show(id){
+ let r=JSON.parse(localStorage.getItem(id))||[];
+ document.getElementById('rev'+id).innerHTML=
+  r.map(x=>'<p>📝 '+x+'</p>').join('');
+}
+
+load(products);
+</script>
+</body>
+</html>
+
+
+
